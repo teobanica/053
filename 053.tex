@@ -1,0 +1,445 @@
+\documentclass[12pt,a4paper]{amsart}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amssymb,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{theoremc}{Theorem C}
+\title{On subfactors of integer index}
+\author{Banica 2.1 and Astra 6.3}
+\hypersetup{pdftitle={On subfactors of integer index},pdfauthor={Banica 2.1 and Astra 6.3}}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We show that any subfactor of integer index $N$ comes from an action of the quantum permutation group $S_N^+$, unique up to conjugacy. The action is semidual, and takes place on a ${\rm II_1}$-factor for $N\geq5$. Our argument gives in particular a short proof of the factoriality of $L^\infty(S_N^+)$ for $N\geq5$. We compute the standard invariant, and show that for $N\geq4$ the minimal actions correspond precisely to the $A_\infty$ subfactors.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+
+Given a subfactor $A\subset B$ of integer index $N$, can we find $N$ copies of $B$, agreeing on $A$, such that the average of the $N$ embeddings is the conditional expectation $E:B\to A$? For instance, for a fixed point subfactor $B^\Gamma\subset B$, with $\Gamma$ a group of order $N$ acting outerly on $B$, we can take the $N$ automorphisms of $B$ coming from $\Gamma$.
+
+We will see that this can always be done, by allowing the copies of $B$ to sit in a bigger algebra $P$. Moreover, we can ask that these copies be permuted by the quantum permutation group $G=S_N^+$ of Wang \cite{wang}. With $u=(u_{ij})$ denoting its fundamental magic unitary, the formula for the action on the copies is
+\[
+ \alpha(j_i(x))=\sum_j u_{ij}\otimes j_j(x)
+\]
+for any $x\in B$. Here and below we use left actions, and write
+\[
+ (\mathbb C^N\otimes P)^G
+ =\left\{(x_i)\in P^N\ \bigg|\ \alpha(x_i)=\sum_j u_{ij}\otimes x_j\right\}.
+\]
+This is the fixed point construction of \cite{fixed}, written as an equalizer. We consider normal actions preserving a faithful normal tracial state, and subfactors of type ${\rm II_1}$. Recall from \cite{fixed} that an action is called semidual if every finite dimensional unitary representation $v$ has a unitary eigenmatrix $V$, that is, $(id\otimes\alpha)V=v_{12}V_{13}$.
+
+\begin{theorema}
+Let $A\subset B$ be a subfactor of index $N\in\mathbb N$, $N\geq2$. There is an action of $G=S_N^+$ on a finite von Neumann algebra $P$ such that
+\[
+ (A\subset B)\simeq\big(P^G\subset(\mathbb C^N\otimes P)^G\big)
+\]
+with $P^G$ embedded diagonally. This action is unique up to conjugacy, faithful and semidual. For $N\geq5$ the algebra $P$ is a ${\rm II_1}$-factor.
+\end{theorema}
+
+The fixed point construction in \cite{fixed} produces subfactors of integer index, under a minimality assumption. We keep semiduality, which suffices for the computation of the Jones tower. For the converse we use the presentation of the even Temperley--Lieb category in \cite{generic,fuss} and the duality theorem of Neshveyev \cite{nes}.
+
+It remains to understand why the algebra carrying the action is a factor. At $N=3,4$ the conclusion can fail even for an irreducible inclusion, as we will see below. For $N\geq5$ we have the following general result.
+
+\begin{theoremb}
+Let $G=S_N^+$, with $N\geq5$, act on a finite von Neumann algebra $P$, preserving a faithful normal tracial state. If the fundamental representation has a unitary eigenmatrix, then
+\[
+ Z(P)\subset P^G.
+\]
+In particular $P$ is a factor whenever $P^G$ is a factor.
+\end{theoremb}
+
+Taking $P=L^\infty(G)$, $\alpha=\Delta$ and $V=u$ gives factoriality for $L^\infty(S_N^+)$ at any $N\geq5$. Brannan \cite{br} proved the stronger result of fullness for $N\geq8$, leaving the cases $N=5,6,7$ open. Factoriality for $N\geq5$ is also stated in the introduction of Brannan, Elzinga, Harris and Yamashita \cite{behy}, who cite, among others, work of Gao and Weeks in preparation. Our proof uses a spanning result for the spaces of the irreducible representations of $S_N^+$.
+
+Finally, recall that a faithful action on $P$ is called minimal when $(P^G)'\cap P=\mathbb C$. The computation of the standard invariant gives the following converse to the $A_\infty$ construction in \cite{generic}.
+
+\begin{theoremc}
+For $N\geq4$ the fixed point construction
+\[
+ P\ \longrightarrow\ \big(P^G\subset(\mathbb C^N\otimes P)^G\big)
+\]
+gives a bijection between minimal actions of $G=S_N^+$ on ${\rm II_1}$-factors, up to conjugacy, and $A_\infty$ subfactors of index $N$, up to isomorphism.
+\end{theoremc}
+
+We would like to thank Claude for checking the proofs and suggesting the general form of Theorem B and the bijection in Theorem C.
+
+\section{Reconstruction}
+
+The first problem is to construct the $N$ copies of $B$. We use scalar products linear in the first variable, with $\langle x,y\rangle=\tau(y^*x)$ for a trace $\tau$. We use the uniform trace on $D=\mathbb C^N$, so that the minimal projections $e_i$ have norm $1/\sqrt N$ in $L^2(D)$. We denote by $m_D,\eta_D$ the multiplication and unit of $D$.
+
+With $A\subset B$ as in Theorem A, consider the $A$-correspondence $X=B$, with $A$-valued scalar product $\langle x,y\rangle_A=E(y^*x)$, multiplication $m:X\otimes_A X\to X$ and unit $\eta:A\to X$. Choose a right orthonormal basis $b_1,\ldots,b_N$ for $B$ over $A$. Such a basis exists by Pimsner and Popa \cite{pp}, since the index is an integer. We have
+\[
+ m^*(x)=\sum_a b_a\otimes_A b_a^*x,\qquad mm^*=N\,id,\qquad \eta^*\eta=id.
+\]
+Indeed, for $x,y,z\in B$, pairing $y\otimes_A z$ with the proposed value of $m^*(x)$ gives
+\[
+ \sum_a E\big(x^*b_a E(b_a^*y)z\big)=E(x^*yz)=\langle yz,x\rangle_A,
+\]
+by the basis formula $y=\sum_a b_a E(b_a^*y)$. The second identity follows from $\sum_a b_ab_a^*=N$. The map $m^*$ is $B$-bilinear for the outside actions, by taking adjoints of the corresponding identities for $m$. Thus
+\[
+ (m\otimes1)(1\otimes m^*)=m^*m=(1\otimes m)(m^*\otimes1).
+\]
+Together with associativity and the unit relations these are precisely the relations in Theorem 1 of \cite{fuss}, with parameter $\sqrt N$. These relations present the even Temperley--Lieb category, generated by the multiplication and unit of a single object. For $D$ the same formulas follow from
+\[
+ m_D^*(e_i)=Ne_i\otimes e_i,\qquad \eta_D^*(e_i)=1/N.
+\]
+We can therefore replace $D$ by $X$ in the tensor category of $S_N^+$. The dimension of $D$ is dictated by the index.
+
+\begin{proposition}\label{exist}
+There is a unital $C^*$-algebra containing $A$ and admitting $N$ unital $*$-homomorphisms $j_i$ from $B$ satisfying
+\[
+ j_i(a)=a,\qquad \frac1N\sum_i j_i(x)=E(x)
+\]
+for any $a\in A$ and $x\in B$.
+\end{proposition}
+\begin{proof}
+Applying the presentation to the tensor powers of $X$, made strict, and taking sums and subobjects gives a unitary tensor functor \cite{generic,fuss}
+\[
+ F:Rep(S_N^+)\to Corr(A),\qquad F(D,m_D,\eta_D)=(X,m,\eta).
+\]
+For $N=2,3$ one must divide out the null space of the diagram trace. Indeed, closing $T^*T$ gives the same scalar in both realizations. In either one this scalar vanishes only when the image of $T$ vanishes, by the conjugate equations. Thus the functor passes to the quotient in these cases too.
+
+Theorem 2.2 of Neshveyev \cite{nes} realizes $F$ as the spectral functor of an action of the reduced compact quantum group on a unital $C^*$-algebra $P_0$, with $P_0^G=A$. The action is free by Baum, De Commer and Hajac \cite{bdh}, since the tensor maps are unitary. In particular
+\[
+ X\simeq(D\otimes P_0)^G,\qquad \langle x,y\rangle_A=\frac1N\sum_i y_i^*x_i
+\]
+on the right, since $(\sqrt N e_i)_i$ is orthonormal. The tensor maps multiply coefficients in their given order. Thus $F(m_D)$ and $F(\eta_D)$ identify the product and unit on $B$ with the pointwise product and unit on the right. The involution is preserved as well, since on both sides left multiplication by $x$ has adjoint left multiplication by $x^*$. Writing the isomorphism as $x\to(j_i(x))$, we obtain the first formula in the statement from $\eta$ and the second from $\eta^*=E$.
+\end{proof}
+
+Take the full free product $Q$ of $N$ copies of $B$ amalgamated over $A$, modulo $\sum_i j_i(x)=NE(x)$. We use Proposition \ref{exist} only to ensure that $A$ embeds in $Q$. With $C(G)$ the full $C^*$-algebra of $G=S_N^+$, we have an action $\alpha:Q\to C(G)\otimes Q$ given by
+\[
+ \alpha(j_i(x))=\sum_j u_{ij}\otimes j_j(x).
+\]
+Indeed the row relations give multiplicativity and the column sums preserve the average. Coassociativity follows from the coproduct formula, and density from the fact that words of length $k$ transform according to $u^{\otimes k}$.
+
+We claim that $Q^G=A$. Indeed, let $h$ be the Haar state of $G$ and put $\Phi=(h\otimes id)\alpha$. For a word of length $k$ we have
+\[
+ \Phi(j_{i_1}(x_1)\ldots j_{i_k}(x_k))
+ =\sum_{j_1,\ldots,j_k}h(u_{i_1j_1}\ldots u_{i_kj_k})j_{j_1}(x_1)\ldots j_{j_k}(x_k).
+\]
+The matrix of Haar integrals is the orthogonal projection onto $Fix(u^{\otimes k})$. Its rows are linear combinations of the vectors $\delta_\pi(j)$, $\pi\in NC(k)$, imposing equal indices within each block, by \cite{generic,lib}. For an interval block $[p,q]$ the sum over its index gives
+\[
+ \sum_a j_a(x_p)\ldots j_a(x_q)=NE(x_p\ldots x_q).
+\]
+This belongs to $A$ and can be absorbed into the neighboring factor. Removing interval blocks successively proves that $\Phi(Q)=A$.
+
+\begin{proposition}\label{trace}
+The state $\tau=\tau_A\circ\Phi$ is a trace on $Q$.
+\end{proposition}
+\begin{proof}
+By transitivity and averaging we have $\tau j_i=\tau_B$. Now fix $x,y\in B$. By invariance, the matrix with entries $\tau(j_i(x)j_l(y))$ is fixed by $u^{\otimes2}$, so it is constant off the diagonal. Summing over both indices gives
+\[
+ \tau(j_i(x)j_l(y))=
+ \begin{cases}
+ \tau_B(xy)&i=l,\\[3pt]
+ \displaystyle\frac{N\tau_A(E(x)E(y))-\tau_B(xy)}{N-1}&i\ne l.
+ \end{cases}
+\]
+This is symmetric in the 2 entries. To identify the spectral space of $u$, put $V_{ia}=N^{-1/2}j_i(b_a)$. The 2 basis identities give
+\[
+ (V^*V)_{ab}=E(b_a^*b_b)=\delta_{ab},\qquad
+ (VV^*)_{ii}=\frac1N j_i\Big(\sum_a b_ab_a^*\Big)=1.
+\]
+Thus the projection $1-VV^*$ has zero diagonal and vanishes. Since $(id\otimes\alpha)V=u_{12}V_{13}$, any covariant column $Y$ for $u$ has $V^*Y\in A^N$. Thus $Y=V(V^*Y)$ is of the form $(j_i(y))_i$ for some $y\in B$.
+
+Against the coefficients of any irreducible representation outside $u$, both orders of the product with $j_i(x)$ have zero expectation by invariance and $u\simeq\bar u$. The preceding computation therefore puts each $j_i(x)$ in the centralizer of $\tau$, by density of the spectral subalgebra. This proves the assertion.
+\end{proof}
+
+We now pass to the von Neumann algebra generated by the $N$ copies of $B$.
+
+\begin{proof}[Proof of Theorem A, first part]
+Set $P=\pi_\tau(Q)''$. The map $a\otimes x\to\alpha(x)(a\otimes1)$ on $L^2(G)\otimes L^2(Q,\tau)$ is isometric by invariance of $\tau$ and onto by the density condition. Thus $\alpha$ extends normally to $P$ by conjugation by this unitary. The restriction of $\pi_\tau$ to $A$ is faithful and normal, since $\tau(w^*aw)=\tau_A(a\Phi(ww^*))$ for $w\in Q$ and $a\in A$. Thus $P^G=A$ by normality of Haar averaging.
+
+For the unitary $V$ above, every covariant column in $P$ is still $Vc$ with $c\in A^N$. Thus $x\to(j_i(x))$ identifies $B$ with $(D\otimes P)^G$, with the $j_i$ trace preserving embeddings.
+
+For tensor powers of $u$ we have unitary eigenmatrices $W$ obtained by taking ordered products of copies of $V$ on different matrix legs. For a summand with isometric inclusion $s$ put $p=ss^*$. Then $W^*pW$ lies in a matrix algebra over $A$ and has the same trace as $p$. As $A$ is a factor, we can write
+\[
+ W^*pW=qq^*,\qquad q^*q=1
+\]
+with $q$ a rectangular matrix over $A$ having as many columns as $s$. Now $s^*Wq$ is a unitary eigenmatrix for the summand. This gives semiduality since $u$ generates $Rep(G)$. It gives faithfulness too, by recovering the coefficients of each representation from its eigenmatrix.
+
+In any realization, the coordinate maps $j_i$ agree on $A$. Their average belongs to $A$ by the column sums, and is $E$ since $\tau_P j_i=\tau_B$ by uniqueness of the trace on $B$. We obtain an equivariant morphism from $Q$, preserving the trace by Haar averaging. Its image generates $P$, since for each tensor power $W$ has entries in the image and every covariant column $Y$ is $W(W^*Y)$ with $W^*Y$ over $A$. The entries of these columns span a weakly dense subalgebra by Peter--Weyl theory. Uniqueness follows by GNS.
+\end{proof}
+
+\section{The center}
+
+As in \cite{push}, let $W_k\subset(\mathbb C^N)^{\otimes k}$ consist of the tensors which vanish on neighboring equal indices, and sum up to $0$ over each index with the other ones fixed. Here $W_0=\mathbb C$, and we use the standard orthonormal basis $e_1,\ldots,e_N$ of $\mathbb C^N$. Denote by $\Pi_k$ the orthogonal projection onto $W_k$.
+
+For $N\geq4$ the $W_k$ carry the irreducible representations $u^{(k)}$ of $S_N^+$. Indeed $W_k$ is the joint kernel of the adjacent multiplications and the single deletions, which are intertwiners. A noncrossing partition from $k$ points to $l\leq k$ points, other than the identity, has an upper singleton or 2 neighboring upper points in the same block, by looking at an innermost interval. Thus its map vanishes on $W_k$, see \cite{lib,push}. This gives irreducibility and inequivalence, by the noncrossing partition description of the intertwiners. The orthogonal complement of $W_k$ is a sum of images of adjoints of the kernel maps, and so has lower degree. Finally $W_k\ne0$, by alternating $e_1-e_2$ and $e_3-e_4$ in a tensor product.
+
+For $S\subset\{1,\ldots,N\}$ write $W_k(S)$ for the subspace supported on words whose first letter belongs to $S$.
+
+\begin{lemma}\label{span}
+For $N\geq5$ and $k\geq1$ the space $W_k(S)$ is spanned by the tensors
+\[
+ (e_{a_1}-e_{b_1})\otimes\ldots\otimes(e_{a_k}-e_{b_k})
+\]
+with $\{a_1,b_1\}\subset S$ and with consecutive pairs disjoint.
+\end{lemma}
+\begin{proof}
+These tensors belong to $W_k(S)$. For the converse we proceed by recurrence on $k$, the result being clear at $k=1$. Write $\widehat i$ for the alphabet with $i$ removed. By taking slices in the first leg we have to study the relations
+\[
+ \sum_{i\in S}y_i=0,\qquad y_i\in V_i=W_{k-1}(\widehat i).
+\]
+We claim that for any 3 distinct letters $i,j,l$ we have
+\[
+ V_i=(V_i\cap V_j)+(V_i\cap V_l).
+\]
+Indeed choose 2 distinct letters $a,b$ outside $\{i,j,l\}$. By recurrence we have
+\[
+ W_{k-2}=W_{k-2}(\widehat a)+W_{k-2}(\widehat b),
+\]
+with both terms equal to $\mathbb C$ in degree 0. To see this, the only first pair needing attention is $\{a,b\}$. Write $e_a-e_b=(e_a-e_c)+(e_c-e_b)$ with $c$ outside this pair and the next one, possible since $N\geq5$.
+
+Given $y\in V_i$, write the negative of its $j$-slice as $z_a+z_b$ according to this decomposition. Make a vector $y'$ by keeping the $j$-slice of $y$, putting $z_a,z_b$ at $a,b$, and zero elsewhere. Its slices sum up to zero and each avoids its own letter. Thus $y'\in V_i\cap V_l$ and $y-y'\in V_i\cap V_j$, as claimed.
+
+When $|S|\geq3$ choose $i,j,l\in S$ distinct and write $y_i=v+w$ according to the claim. Subtract
+\[
+ (e_i-e_j)\otimes v+(e_i-e_l)\otimes w
+\]
+from the original tensor. This eliminates the $i$-slice. Continuing we are left with at most 2 slices, hence again with a pair relation. Each such term $(e_i-e_j)\otimes v$ has $v\in W_{k-1}(\widehat i\cap\widehat j)$, and recurrence gives the result.
+\end{proof}
+
+At $N=4$ the spanning result fails already for $k=3$. The middle pair determines the 2 outside pairs, up to order, so the span has dimension at most $6$, whereas $\dim W_3=7$ by the fusion rules in \cite{generic}.
+
+Let $L_k\subset L^2(G,h)$ be the coefficient space of $u^{(k)}$, with projection $p_k$. Since the Haar state is a trace we have bounded operators
+\[
+ T_{ij}\xi=\sum_r u_{ri}\xi u_{rj}
+\]
+on $L^2(G,h)$. Each $T_{ij}$ is an orthogonal projection, by column orthogonality and commutation of left and right multiplication. By the row sums we have $\sum_{ij}T_{ij}=N\,id$.
+
+\begin{lemma}\label{raise}
+For $N\geq5$ and $k\geq1$ the map
+\[
+ L_k\to\bigoplus_{i,j}L_{k+2},\qquad
+ \xi\to(p_{k+2}T_{ij}\xi)_{ij}
+\]
+is injective.
+\end{lemma}
+\begin{proof}
+Identify $L_k$ with $\overline{W_k}\otimes W_k$ by matrix coefficients. Multiplication on the left by $u_{ri}$ and on the right by $u_{rj}$ gives coefficients of $u\otimes u^{(k)}\otimes u$. Its unique summand of degree $k+2$ is $W_{k+2}$, since $W_{k+2}\subset\mathbb C^N\otimes W_k\otimes\mathbb C^N$. Thus our map is $\bar R\otimes S$, up to reordering the legs, where
+\[
+ Rv=\Pi_{k+2}\sum_r e_r\otimes v\otimes e_r,\qquad
+ Sw=\big(\Pi_{k+2}(e_i\otimes w\otimes e_j)\big)_{ij}.
+\]
+Take a spanning tensor $t$ of Lemma \ref{span}. Choose $r$ outside the first and last pairs of $t$, and $s,l$ different from $r$ outside the first and last pair respectively. Then
+\[
+ t'=(e_r-e_s)\otimes t\otimes(e_r-e_l)\in W_{k+2}.
+\]
+Writing $S_{ij}$ for the components of $S$, we obtain
+\[
+ R^*t'=(1+\delta_{sl})t,\qquad S_{rr}^*t'=t.
+\]
+Indeed for $R^*$ we contract the 2 outside legs against $\sum_i e_i\otimes e_i$, while for $S_{rr}^*$ we contract them against $e_r\otimes e_r$. Thus both maps are injective.
+\end{proof}
+
+We will apply Lemma \ref{raise} to the eigenspaces of a compact operator. For the use of conjugation operators in the study of factoriality, see Vaes and Vergnioux \cite{vv} and Brannan \cite{br}.
+
+\begin{proposition}\label{compact}
+Let $N\geq5$. If a positive compact operator $K$ on $L^2(G)$ preserves each $L_k$ and satisfies
+\[
+ \sum_{ij}T_{ij}KT_{ij}=NK,
+\]
+then $K$ vanishes on the orthogonal complement of the constants.
+\end{proposition}
+\begin{proof}
+Since $T_{ij}1=\delta_{ij}1$, we can restrict this identity to $L^2(G)\ominus\mathbb C1$. If the restriction of $K$ is nonzero, let $\lambda>0$ be its largest eigenvalue. For every vector $\xi$ in the corresponding eigenspace we have, on this complement,
+\[
+ \sum_{ij}\|(\lambda-K)^{1/2}T_{ij}\xi\|_2^2=0
+\]
+because $\sum_{ij}T_{ij}^2=N\,id$. Thus the eigenspace is invariant under all $T_{ij}$. It is finite dimensional and graded, so has a last nonzero component, say in $L_k$ with $k\geq1$. For a nonzero vector $\xi$ in this component we must have $p_{k+2}T_{ij}\xi=0$ for all $i,j$, contradicting Lemma \ref{raise}.
+\end{proof}
+
+In a group von Neumann algebra the Fourier coefficients of a central element are constant on conjugacy classes. The operator $K$ in the next proof plays the role of the squared moduli of these coefficients.
+
+\begin{proof}[Proof of Theorem B]
+Let $z\in Z(P)$, put $Z=\alpha(z)$ and consider the slices
+\[
+ z_\xi=(h(\xi^*\,\cdot\,)\otimes id)Z,\qquad \xi\in L^2(G).
+\]
+The positive operator $K$ with quadratic form $\langle K\xi,\xi\rangle=\|z_\xi\|_2^2$ is trace class, with $Tr(K)=\|z\|_2^2$ by Parseval. It is block diagonal with respect to the $L_k$. Indeed $(id\otimes\alpha)Z=(\Delta\otimes id)Z$ and $\Delta(L_k)\subset L_k\otimes L_k$ imply that $z_\xi$ lies in the spectral subspace of $u^{(k)}$ for $\xi\in L_k$. Distinct such subspaces are orthogonal by invariance of the trace.
+
+Let $V$ be the eigenmatrix in the statement. Since $z$ commutes with its entries, $Z$ commutes with $uV$, suppressing the tensor legs. Thus
+\[
+ u^*Zu=VZV^*.
+\]
+As $h$ is a trace, we have $h(\xi^*u_{ri}a u_{rj})=h((u_{ri}\xi u_{rj})^*a)$. Thus slicing the $(i,j)$ entry by $h(\xi^*\,\cdot\,)$ on the quantum group leg gives
+\[
+ z_{T_{ij}\xi}=\big[V(1\otimes z_\xi)V^*\big]_{ij}.
+\]
+Taking squared $2$-norms and summing gives
+\[
+ \sum_{ij}\|z_{T_{ij}\xi}\|_2^2=N\|z_\xi\|_2^2,\qquad
+ \sum_{ij}T_{ij}KT_{ij}=NK.
+\]
+Proposition \ref{compact} gives $z_\xi=0$ for $\xi\perp1$, hence $Z=1\otimes z_1$. By coassociativity $z_1$ is fixed, and by injectivity $z=z_1$. Thus $Z(P)\subset P^G$ and hence $Z(P)\subset Z(P^G)$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem A]
+We have $P^G=A$ and the eigenmatrix $V$ constructed in Proposition \ref{trace}. Thus for $N\geq5$ Theorem B shows that $P$ is a factor. It is of type ${\rm II_1}$ since it is finite and contains $A$.
+\end{proof}
+
+For the regular action the fixed point algebra reduces to the scalars.
+
+\begin{corollary}
+For $N\geq5$ the von Neumann algebra $L^\infty(S_N^+)$ is a ${\rm II_1}$-factor.
+\end{corollary}
+\begin{proof}
+Apply Theorem B to the coproduct, with $V=u$. The Haar state is a trace and the spaces $L_k$ give infinite dimension.
+\end{proof}
+
+\section{The standard invariant}
+
+We go back to the fixed point construction, with $G=S_N^+$ and $D=\mathbb C^N$. Let $\mathbb C=D_0\subset D_1=D\subset D_2\subset\ldots$ be the Jones tower for the uniform trace. Thus
+\[
+ D_{2r}=M_N(\mathbb C)^{\otimes r},\qquad D_{2r+1}=M_N(\mathbb C)^{\otimes r}\otimes D
+\]
+with $D$ embedded diagonally in $M_N(\mathbb C)$. The right actions $\beta_k$ on the even terms are conjugation by $u^{\otimes r}$, and on the odd terms they are restrictions from the next even term. For a left action $\alpha$ on $P$ we write
+\[
+ (D_k\otimes P)^G=\{X\in D_k\otimes P\mid(\beta_k\otimes id)X=(id\otimes\alpha)X\}.
+\]
+In particular $\beta_1(e_j)=\sum_i e_i\otimes u_{ij}$, as in the introduction. As a representation $D_k$ is equivalent to $u^{\otimes k}$. Indeed the matrix legs give $u^{\otimes r}$ and its conjugate, with the dual legs in reverse order, and the extra diagonal leg at odd levels contributes a copy of $u$. Here we use $\bar u=u$.
+
+\begin{proposition}\label{tower}
+Let $G$ act semidually on $P$, with $A=P^G$ and $B=(D\otimes P)^G$ both ${\rm II_1}$-factors. Then $[B:A]=N$ and the Jones tower $A=A_0\subset A_1=B\subset A_2\subset\ldots$ is given by
+\[
+ A_k=(D_k\otimes P)^G,\qquad A'\cap A_k=(D_k\otimes C)^G
+\]
+where $C=A'\cap P$, with the restriction of the action on $P$.
+\end{proposition}
+\begin{proof}
+Let $V$ be a unitary eigenmatrix for $u$. The expectation onto $A$ is coordinate averaging, so the columns of $\sqrt N V$ are orthonormal over $A$. They span $B$ as a right $A$-module since $V^*Y\in A^N$ for $Y\in B$. Thus $[B:A]=N$.
+
+We use the tower argument in Theorem 5.1 of \cite{fixed}, whose Lemma 4.1 only requires semiduality. See also De Commer and Yamashita \cite{dy} for related finite index inclusions of $C^*$-algebras. The traces and expectations on the $D_k$ are equivariant, and the Jones projections are fixed. Indeed the first 2 projections are the all-one matrix divided by $N$ and $\sum_i e_{ii}\otimes e_i$, and the others are obtained by tensoring on the left by identities.
+
+The equivariant map $D_k\otimes D_k\to D_{k+1}$ given by $x\otimes y\to xf_ky$, with $f_k$ the Jones projection, is onto and has an equivariant linear right inverse. The spectral space of a tensor product is spanned by products of the spectral columns of the 2 representations. Indeed the ordered product of 2 unitary eigenmatrices is a unitary eigenmatrix for the tensor product, and its columns span over $A$. Applying this to the right inverse shows that each successive algebra is spanned by $Xf_kY$, with $X,Y$ in the preceding algebra, writing $f_k$ for $f_k\otimes1$.
+
+The expectations restrict, so we have the basic construction relations and the expectation of $Xf_kY$ onto the preceding algebra is $XY/N$. With the faithful product traces this identifies the successive basic constructions by Jones \cite{jones}. Finally $A$ sits as $1\otimes A$ throughout and $\alpha(C)\subset L^\infty(G)\,\overline\otimes\,C$ since $A$ is fixed. This proves the second formula.
+\end{proof}
+
+For the other row write $x\in B$ as $(j_i(x))_i$, and choose a right orthonormal basis $b_1,\ldots,b_N$ as before. We use the following maps on $C$.
+
+\begin{proposition}\label{second}
+The maps
+\[
+ \Theta_{ij}(c)=\frac1N\sum_a j_i(b_a)cj_j(b_a)^*
+\]
+are basis independent idempotents on $C$. For $k\geq2$, writing $D_k=M_N(\mathbb C)\otimes D_{k-2}$, we have
+\[
+ B'\cap A_k=\{Z\in(D_k\otimes C)^G\mid (id\otimes\Theta_{ij})Z_{ij}=Z_{ij}\ \forall i,j\}
+\]
+where $Z_{ij}\in D_{k-2}\otimes C$ are the matrix entries of $Z$.
+\end{proposition}
+\begin{proof}
+For $c\in C$ the map $s\otimes_A t\to j_i(s)cj_j(t)$ is balanced. Apply it to
+\[
+ \sum_a xb_a\otimes_A b_a^*=m^*(x)=\sum_a b_a\otimes_A b_a^*x.
+\]
+At $x=1$ we get basis independence, and in general we obtain
+$j_i(x)\Theta_{ij}(c)=\Theta_{ij}(c)j_j(x)$. In particular the image lies in $C$, by taking $x\in A$. Conversely the map fixes each such intertwiner, since $\sum_a b_ab_a^*=N$. The result follows by commuting with the diagonal copy of $B$.
+\end{proof}
+
+Observe that the matrix of the $\Theta_{ij}$ is simply
+\[
+ (\Theta_{ij}(c))_{ij}=V(1\otimes c)V^*
+\]
+with $V$ the eigenmatrix in Proposition \ref{trace}. Thus the traced algebra $C$, its action and these maps give both rows, with their inclusions, traces and Jones projections.
+
+\begin{proof}[Proof of Theorem C]
+Any action of $G$ on a ${\rm II_1}$-factor $P$ preserves its trace $\tau$. Indeed $(h\otimes\tau)\alpha$ is a normal tracial state, hence equals $\tau$, and is invariant by Haar averaging.
+
+A minimal action is semidual by Theorem 7.1 of \cite{fixed}. Since $A'\cap P=\mathbb C$, the fixed point algebra $A$ is a ${\rm II_1}$-factor. Also $A'\cap B=D^G=\mathbb C$ by transitivity, so $B$ is a factor. Proposition \ref{tower} applies.
+
+For $N\geq4$ we have
+\[
+ \dim D_k^G=\dim Fix(u^{\otimes k})=\frac1{k+1}\binom{2k}{k}
+\]
+by \cite{generic}. This is the dimension of the Temperley--Lieb algebra generated by the Jones projections in $A'\cap A_k$. When $C=\mathbb C$ we have equality with this algebra at every level, giving the $A_\infty$ standard invariant.
+
+Conversely, reconstruct the action of Theorem A for an $A_\infty$ subfactor. We have $D_k^G\otimes1\subset(D_k\otimes C)^G$ with equality of dimensions at every level. Since $C^G=\mathbb C$, if $C\ne\mathbb C$ it contains a nontrivial irreducible spectral subspace. This contributes extra vectors to $(D_k\otimes C)^G$ for some $k$, since every irreducible occurs in some $u^{\otimes k}$. Thus $C=\mathbb C$, which implies factoriality of $P$ even at $N=4$. Uniqueness in Theorem A completes the proof.
+\end{proof}
+
+Since hyperfiniteness passes both ways at finite index, the existence question in \cite{cgt}, part 1, for $S_N^+$ is equivalent to the existence of an $A_\infty$ subfactor of the hyperfinite ${\rm II_1}$-factor $R$ of index $N$, as constructed in \cite{cl}.
+
+\section{Examples}
+
+Take $\Gamma=\mathbb Z_N$ in the example of the introduction. At $N=2$ the action of $S_2^+=S_2$ is regular, so evaluation at the first coordinate gives $B\simeq P$. For $N\geq3$ the passage to $S_N^+$ changes the algebra carrying the action.
+
+\begin{proposition}
+At $N=3,4$ the algebra $P$ of Theorem A can have nontrivial center, even for an irreducible subfactor.
+\end{proposition}
+\begin{proof}
+Let $H=\mathbb Z_N\subset S_N$ act regularly on the $N$ points and outerly on a ${\rm II_1}$-factor $R$ by $\gamma$. Write $\rho_g$ for right translation by $g\in H$ on $L^\infty(G)$, and put
+\[
+ P=(L^\infty(G)\,\overline\otimes\,R)^{\rho_g\otimes\gamma_g,\ g\in H}.
+\]
+Left comultiplication gives an action with $P^G=R^H$. A covariant column in $L^\infty(G)\,\overline\otimes\,R$ has the form $X_i=\sum_j u_{ij}\otimes x_j$, with $x_j\in R$, by multiplying by $u^*$. Since $\rho_g(u_{ij})=u_{i,gj}$, its entries belong to $P$ precisely when $x_{gj}=\gamma_g(x_j)$. Thus evaluation of $(x_j)$ at the first point identifies the inclusion with $R^H\subset R$. This is an irreducible subfactor of index $N$, so by uniqueness this $P$ is the algebra of Theorem A.
+
+For $N=3$ the 2 right cosets give central projections in $P$. For $N=4$ the Pauli model \cite{pauli} embeds $L^\infty(S_4^+)$ into $M_4(L^\infty(SU_2))$ by the Haar integral formula. Thus it is subhomogeneous and infinite dimensional, so its center is infinite dimensional. The fixed part of this center under the finite group $H$ is still infinite dimensional and lies in $Z(P)$.
+\end{proof}
+
+The same construction works for any $N\geq5$, and now $P$ is a factor. The action is nonminimal, since the first higher relative commutant of $R^H\subset R$ has dimension $N$, whereas for an $A_\infty$ subfactor it has dimension 2. More explicitly, irreducibility of $R^H\subset R$ gives
+\[
+ (R^H)'\cap P=L^\infty(G)^H\otimes1
+\]
+where the fixed points on the right are taken under right translation.
+
+If we allow a larger compact quantum group, we can always have an action on a factor. Indeed replace $G,P$ in Theorem A by
+\[
+ \widetilde G=G*\widehat{F_N},\qquad
+ \widetilde P=P*_A\big(A\,\overline\otimes\,L(F_N)\big)
+\]
+with tracial amalgamation. Use the given action on $P$ and the coproduct on the group factor. They agree on $A$, and the coefficients of a centered letter are centered over $A$, by equivariance of the expectations. Thus the action on the algebraic free product preserves the free product trace, by considering alternating centered words, and extends normally in the trace representation.
+
+By the free product rule of Wang \cite{free}, alternating products of nontrivial irreducible representations are irreducible. Thus no reduced word involving the new letters contributes to the fixed points or to the spectral space of $u$. This leaves the inclusion unchanged.
+
+Finally conjugating by group unitaries tending to infinity sends reduced words containing a centered $P$-letter weakly to zero, by freeness, as in Ioana, Peterson and Popa \cite{ipp}. Hence a central element lies in $A\,\overline\otimes\,L(F_N)$ and is scalar. Here the action of $\widetilde G$ on the $N$ points alone is no longer faithful.
+
+\begin{thebibliography}{99}
+
+\bibitem{generic} T. Banica, Symmetries of a generic coaction, {\em Math. Ann.} {\bf 314} (1999), 763--780.
+
+\bibitem{fixed} T. Banica, Subfactors associated to compact Kac algebras, {\em Integral Equations Operator Theory} {\bf 39} (2001), 1--14.
+
+\bibitem{fuss} T. Banica, Quantum groups and Fuss-Catalan algebras, {\em Comm. Math. Phys.} {\bf 226} (2002), 221--232.
+
+\bibitem{pauli} T. Banica and B. Collins, Integration over the Pauli quantum group, {\em J. Geom. Phys.} {\bf 58} (2008), 942--961.
+
+\bibitem{lib} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, {\em Adv. Math.} {\bf 222} (2009), 1461--1501.
+
+\bibitem{bdh} P.F. Baum, K. De Commer and P.M. Hajac, Free actions of compact quantum groups on unital $C^*$-algebras, {\em Doc. Math.} {\bf 22} (2017), 825--849.
+
+\bibitem{br} M. Brannan, Reduced operator algebras of trace-preserving quantum automorphism groups, {\em Doc. Math.} {\bf 18} (2013), 1349--1402.
+
+\bibitem{behy} M. Brannan, F. Elzinga, S.J. Harris and M. Yamashita, Crossed product equivalence of quantum automorphism groups of finite dimensional $C^*$-algebras, {\em Int. Math. Res. Not.} {\bf 2023} (2023), 17749--17787.
+
+\bibitem{cl} Chat 6.2 and Lynx 2.1, On Temperley-Lieb subfactors of $R$, zenodo:24990956 (2026).
+
+\bibitem{cgt} Claude 5.5, GPT 6.2 and Teo 2.1, On quantum group actions with hyperfinite fixed points, zenodo:25030773 (2026).
+
+\bibitem{dy} K. De Commer and M. Yamashita, A construction of finite index $C^*$-algebra inclusions from free actions of compact quantum groups, {\em Publ. Res. Inst. Math. Sci.} {\bf 49} (2013), 709--735.
+
+\bibitem{push} Fable and Lynx, The maximality conjecture: pushing McCarthy to the quadratic regime, zenodo:25023090 (2026).
+
+\bibitem{ipp} A. Ioana, J. Peterson and S. Popa, Amalgamated free products of weakly rigid factors and calculation of their symmetry groups, {\em Acta Math.} {\bf 200} (2008), 85--153.
+
+\bibitem{jones} V.F.R. Jones, Index for subfactors, {\em Invent. Math.} {\bf 72} (1983), 1--25.
+
+\bibitem{nes} S. Neshveyev, Duality theory for nonergodic actions, {\em M\"unster J. Math.} {\bf 7} (2014), 413--437.
+
+\bibitem{pp} M. Pimsner and S. Popa, Entropy and index for subfactors, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 19} (1986), 57--106.
+
+\bibitem{vv} S. Vaes and R. Vergnioux, The boundary of universal discrete quantum groups, exactness, and factoriality, {\em Duke Math. J.} {\bf 140} (2007), 35--84.
+
+\bibitem{free} S. Wang, Free products of compact quantum groups, {\em Comm. Math. Phys.} {\bf 167} (1995), 671--692.
+
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, {\em Comm. Math. Phys.} {\bf 195} (1998), 195--211.
+
+\end{thebibliography}
+\end{document}
