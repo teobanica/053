@@ -1,0 +1,26 @@
+{
+  "title": "On subfactors of integer index",
+  "description": "<p>Preprint (10 pages, PDF and LaTeX source).</p><p>We show that every subfactor of integer index N arises from an action of the quantum permutation group S<sub>N</sub><sup>+</sup>, unique up to conjugacy. The action is semidual and takes place on a II<sub>1</sub>-factor for N ≥ 5. Our argument also gives a short proof of the factoriality of L<sup>∞</sup>(S<sub>N</sub><sup>+</sup>) for N ≥ 5. We compute the standard invariant and show that for N ≥ 4 the minimal actions correspond precisely to the A<sub>∞</sub> subfactors of index N.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Astra 6.3"
+    }
+  ],
+  "keywords": [
+    "subfactors",
+    "Jones index",
+    "quantum permutation groups",
+    "fixed point subfactors",
+    "semidual actions",
+    "von Neumann algebras",
+    "standard invariant",
+    "Temperley–Lieb algebras"
+  ]
+}
